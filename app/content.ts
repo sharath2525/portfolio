@@ -19,6 +19,8 @@ export const projects = [
   {
     title: 'Agent Invoice',
     label: 'Self-Funding AI Agent',
+    recognition: 'Binance Agent OS Hackathon Winner · Track A',
+    caseStudy: '/hackathon',
     tagline: 'Market intelligence that earns and reinvests.',
     description:
       'A Binance Agent OS project that generates live multi-signal market reports, gates access through x402 USDC payments, verifies settlement on-chain, and reinvests earnings through Binance MCP.',
@@ -150,6 +152,29 @@ export const projects = [
     ],
   },
 ] as const;
+
+export const hackathonWinner = {
+  project: 'Agent Invoice',
+  event: 'Binance Agent OS Mini Hackathon',
+  track: 'Track A',
+  result: 'Winner',
+  year: '2026',
+  summary:
+    'A self-funding, economically aware AI agent that delivers live Binance market intelligence, issues machine-readable x402 invoices, verifies USDC settlement on-chain, and reinvests earned revenue through Binance MCP.',
+  image: '/projects/agent-invoice.png',
+  stack: ['Node.js', 'Express', 'Binance MCP', 'x402 / B402', 'Ethers.js', 'WebSockets'],
+  capabilities: [
+    'Five-signal deterministic market analysis using live Binance data',
+    'HTTP 402 payment gating with machine-readable USDC invoices',
+    'ERC-20 transfer verification across supported EVM networks',
+    'Fifteen-minute live market sessions over WebSockets',
+    'Autonomous reinvestment after reaching a configured earnings threshold',
+  ],
+  links: {
+    live: 'https://self-funding-ai-agent.vercel.app/',
+    source: 'https://github.com/sharath2525/BinanceAiAgent',
+  },
+} as const;
 
 export const skillGroups = [
   {
