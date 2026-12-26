@@ -22,6 +22,7 @@ import {
 import { siteUrl } from './site-config';
 import { Cards } from './cards';
 import { Contributions, HyderabadTime } from './controls';
+import { Engineering } from './engineering';
 import { Skyline } from './skyline';
 
 const structuredProfile = {
@@ -31,7 +32,8 @@ const structuredProfile = {
   url: siteUrl,
   email: `mailto:${profile.email}`,
   jobTitle: profile.role,
-  description: `${profile.role} building ${profile.targetRole} solutions and pursuing related AI engineering roles.`,
+  description:
+    'Software engineer working on enterprise applications, automation and developer tools.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Hyderabad',
@@ -60,22 +62,26 @@ export default function Home() {
       />
       <section id="about" className="intro">
         <div>
-          <small className="location">
-            <MapPin size={15} />
-            {profile.location} · <HyderabadTime />
-          </small>
           <h1>
             {profile.shortName}
             <span>.</span>
           </h1>
-          <strong className="role">Software Developer</strong>
-          <div className="specialties">
-            Applied AI · Backend Engineering · Automation
+          <strong className="role">Software Engineer</strong>
+          <div className="employment">
+            Currently at Cognizant · 2+ years of experience
           </div>
+          <div className="specialties">
+            Applied AI, Generative AI &amp; Automation
+          </div>
+          <small className="location">
+            <MapPin size={15} />
+            {profile.location} · <HyderabadTime />
+          </small>
           <p>
-            I build developer tools, browser extensions and AI agents with
-            Python and TypeScript. My projects range from saving local code
-            snapshots to carrying context between AI conversations.
+            I&apos;m a software engineer with over two years of experience in
+            enterprise applications, production reliability and automation.
+            Outside work, I build LLM-powered applications, developer tools and
+            browser extensions.
           </p>
           <div className="social">
             <a download href="/sharath-chandra-resume.pdf">
@@ -99,12 +105,54 @@ export default function Home() {
         </div>
         <div className="art">
           <Skyline />
-          <small className="available">Open to AI / GenAI roles</small>
+          {profile.availability && (
+            <small className="available">{profile.availability}</small>
+          )}
         </div>
+      </section>
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <div className="skill-grid">
+          {skillGroups.map((g) => (
+            <div key={g.title} className="skill">
+              <h3>{g.title}</h3>
+              <p>{g.example}</p>
+              <div>
+                {g.skills.map((skill) => (
+                  <span key={skill.name}>
+                    <Image src={skill.icon} width={22} height={22} alt="" />
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="skill learning">
+            <h3>Currently learning</h3>
+            <p>
+              I’m exploring how retrieval and prompt changes affect the quality
+              of LLM responses.
+            </p>
+            <div className="tags">
+              <span>LangGraph</span>
+              <span>Vector search</span>
+              <span>Prompt evaluation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="github">
+        <div className="line">
+          <h2>GitHub Activity</h2>
+          <a className="text" href={profile.github}>
+            @sharath2525 <ExternalLink />
+          </a>
+        </div>
+        <Contributions />
       </section>
       <section id="work">
         <div className="line">
-          <h2>Featured projects</h2>
+          <h2>Featured Projects</h2>
           <Link className="text" href="/projects">
             All projects ({projects.length})
           </Link>
@@ -117,35 +165,27 @@ export default function Home() {
           View all repositories on GitHub
         </a>
       </section>
-      <section id="skills">
-        <h2>Skills</h2>
-        {skillGroups.map((g) => (
-          <div key={g.title} className="skill">
-            <strong>{g.title}</strong>
-            <div>
-              {g.skills.map((skill) => (
-                <span key={skill.name}>
-                  <Image src={skill.icon} width={22} height={22} alt="" />
-                  {skill.name}
-                </span>
-              ))}
+      <Engineering />
+      <section id="experience">
+        <h2>Professional Experience</h2>
+        <div className="entry">
+          <span className="icon">
+            <BriefcaseBusiness />
+          </span>
+          <div>
+            <div className="line">
+              <h3>{experience.company}</h3>
+              <small>{experience.period}</small>
             </div>
+            <strong>{experience.role}</strong> · {experience.location}
+            <p>{experience.summary}</p>
+            <ul className="contributions">
+              {experience.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
-        ))}
-        <p>
-          I use LangGraph, vector search and retrieval-augmented generation
-          (RAG) to build LLM applications. I also work on prompt evaluation and
-          workflow automation.
-        </p>
-      </section>
-      <section>
-        <div className="line">
-          <h2>GitHub activity</h2>
-          <a className="text" href={profile.github}>
-            @sharath2525 <ExternalLink />
-          </a>
         </div>
-        <Contributions />
       </section>
       <section id="award">
         <h2>Achievements</h2>
@@ -165,20 +205,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="education">
-        <h2>Education &amp; research</h2>
-        <div className="entry">
-          <span className="icon">
-            <GraduationCap />
-          </span>
-          <div>
-            <div className="line">
-              <h3>{education.degree}</h3>
-              <small>{education.period}</small>
-            </div>
-            {education.school} · {education.score}
-          </div>
-        </div>
+      <section id="research">
+        <h2>Research &amp; Publications</h2>
         <div className="entry">
           <span className="icon">
             <BookOpen />
@@ -192,28 +220,34 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="experience">
-        <h2>Work experience</h2>
+      <section id="education">
+        <h2>Education</h2>
         <div className="entry">
           <span className="icon">
-            <BriefcaseBusiness />
+            <GraduationCap />
           </span>
           <div>
             <div className="line">
-              <h3>{experience.company}</h3>
-              <small>{experience.period}</small>
+              <h3>{education.degree}</h3>
+              <small>{education.period}</small>
             </div>
-            <strong>{experience.role}</strong> · {experience.location}
-            <p>{experience.summary}</p>
-            <details>
-              <summary>Responsibilities</summary>
-              <ul>
-                {experience.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </details>
+            {education.school}
           </div>
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <div className="links">
+          <a href={'mailto:' + profile.email}>
+            <Mail aria-hidden />
+            {profile.email}
+          </a>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub <ExternalLink aria-hidden />
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn <ExternalLink aria-hidden />
+          </a>
         </div>
       </section>
     </main>

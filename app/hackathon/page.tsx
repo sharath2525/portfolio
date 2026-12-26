@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: hackathonWinner.image,
-        width: 1600,
-        height: 900,
+        width: 1916,
+        height: 838,
         alt: 'Agent Invoice market analyzer interface',
       },
     ],
@@ -51,7 +51,7 @@ const systemFlow = [
     icon: ReceiptText,
     title: 'Invoice',
     detail:
-      'Return a machine-readable HTTP 402 invoice for the requested USDC-gated intelligence.',
+      'Return a machine-readable HTTP 402 invoice for the requested report.',
   },
   {
     icon: WalletCards,
@@ -103,7 +103,7 @@ export default function HackathonWinnerPage() {
         <div className="social">
           <a href={item.links.live} target="_blank" rel="noreferrer">
             <ExternalLink />
-            Live product
+            Live demo
           </a>
           <a href={item.links.source} target="_blank" rel="noreferrer">
             <Code2 />
@@ -115,7 +115,7 @@ export default function HackathonWinnerPage() {
           src={item.image}
           alt="Agent Invoice market analyzer and invoice screen"
           width={1916}
-          height={972}
+          height={838}
           priority
         />
       </section>
@@ -141,6 +141,11 @@ export default function HackathonWinnerPage() {
       </section>
       <section>
         <h2>Implementation</h2>
+        <p>
+          To check access control, request a report without a payment and
+          confirm the server returns HTTP 402 without the report. Settlement
+          depends on network confirmation. Reinvestment is experimental.
+        </p>
         <ul>
           {item.capabilities.map((c) => (
             <li key={c}>{c}</li>

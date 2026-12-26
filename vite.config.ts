@@ -2,7 +2,9 @@ import vinext from 'vinext';
 import { defineConfig } from 'vite';
 
 const isVercelBuild =
-  process.env.VERCEL === '1' || process.env.NITRO_PRESET === 'vercel';
+  process.env.VERCEL === '1' ||
+  process.env.NITRO_PRESET === 'vercel' ||
+  process.env.npm_lifecycle_event === 'build:vercel';
 
 const localBindingConfig = {
   main: 'vinext/server/fetch-handler',

@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Link from 'next/link';
 import { Circuits } from './circuits';
-import { ThemeSwitch } from './controls';
+import { ThemeSwitch, PageMotion } from './controls';
 import { profile } from './content';
 import { siteUrl } from './site-config';
 
@@ -15,50 +15,35 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Sharath Chandra | Software Developer',
+  title: 'Sharath Chandra | Software Engineer',
   description:
-    'Portfolio of Sharath Chandra, a software developer building backend systems, developer tools and AI applications.',
-  keywords: [
-    'software engineer',
-    'GenAI engineer',
-    'applied AI engineer',
-    'AI automation engineer',
-    'LLM application engineer',
-    'LLM evaluation',
-    'prompt engineering',
-    'generative AI',
-    'RAG',
-    'AI agents',
-    'LangChain',
-    'LangGraph',
-    'n8n',
-    'Python automation',
-  ],
+    'Portfolio of Sharath Chandra, a software engineer building backend systems, developer tools and AI applications.',
+
   authors: [{ name: 'Donthula Sharath Chandra', url: siteUrl }],
   creator: 'Donthula Sharath Chandra',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Sharath Chandra | Software Developer',
+    title: 'Sharath Chandra | Software Engineer',
     description:
-      'Applied GenAI products, AI agents, workflow automation, and production engineering.',
+      'Engineering projects, browser extensions and experience supporting enterprise applications.',
     type: 'website',
     url: siteUrl,
-    siteName: 'Sharath Chandra — Applied GenAI Portfolio',
+    siteName: 'Sharath Chandra — Software Engineer',
     images: [
       {
         url: '/og.png',
         width: 1672,
         height: 941,
-        alt: 'Sharath Chandra — Software Developer',
+        alt: 'Sharath Chandra — Software Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sharath Chandra | Software Developer',
+    title: 'Sharath Chandra | Software Engineer',
     description:
-      'Applied GenAI products, AI agents, workflow automation, and production engineering.',
+      'Engineering projects, browser extensions and experience supporting enterprise applications.',
     images: ['/og.png'],
   },
 };
@@ -79,6 +64,7 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Circuits />
+        <PageMotion />
         <a className="skip" href="#main-content">
           Skip to content
         </a>
@@ -88,19 +74,18 @@ export default function RootLayout({
           </Link>
           <nav>
             <Link href="/#about">About</Link>
-            <Link href="/#work">Projects</Link>
             <Link href="/#skills">Skills</Link>
+            <Link href="/#work">Projects</Link>
             <Link href="/#experience">Experience</Link>
             <Link href="/#contact">Contact</Link>
           </nav>
           <ThemeSwitch />
         </header>
         {children}
-        <footer id="contact">
+        <footer>
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
-          <a href={'mailto:' + profile.email}>{profile.email}</a>
           <a href="#top">Back to top</a>
         </footer>
       </body>

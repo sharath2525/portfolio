@@ -2,6 +2,7 @@ export const profile = {
   name: 'Donthula Sharath Chandra',
   shortName: 'Sharath Chandra',
   role: 'Jr. Software Engineer',
+  availability: 'Open to AI engineering, ML, GenAI and cloud roles', // Use an empty string to hide this.
   targetRole: 'Applied GenAI, LLM Applications & AI Automation',
   location: 'Hyderabad, India',
   email: 'donthulasharath25@gmail.com',
@@ -15,6 +16,7 @@ export const profile = {
 // 3. Save the project screenshot inside public/projects and use its path below.
 // 4. Move complete objects up or down to change the display order.
 // 5. Adjust imagePosition when the important part of a screenshot is not centered.
+// The homepage features the first four entries in this order.
 export const projects = [
   {
     title: 'Agent Invoice',
@@ -23,67 +25,58 @@ export const projects = [
     caseStudy: '/hackathon',
     tagline: 'Market intelligence that earns and reinvests.',
     description:
-      'A Binance Agent OS project that generates live multi-signal market reports, gates access through x402 USDC payments, verifies settlement on-chain, and reinvests earnings through Binance MCP.',
+      'I built a service for buying individual market reports. It analyzes Binance data and verifies USDC payments before unlocking each report.',
     stack: ['Node.js', 'Express', 'Binance MCP', 'x402', 'Ethers.js'],
-    highlights: ['Five-signal market analysis', 'On-chain USDC verification', 'Autonomous reinvestment loop'],
+    highlights: [
+      'Five-signal market analysis',
+      'On-chain USDC verification',
+      'Autonomous reinvestment loop',
+    ],
     image: '/projects/agent-invoice.png',
     imagePosition: 'center 48%',
     year: '2026',
-    status: 'Live demo',
+    status: 'Hackathon prototype',
     links: [
-      { label: 'Live website', href: 'https://self-funding-ai-agent.vercel.app/', type: 'live' },
-      { label: 'Source code', href: 'https://github.com/sharath2525/BinanceAiAgent', type: 'code' },
+      {
+        label: 'Live website',
+        href: 'https://self-funding-ai-agent.vercel.app/',
+        type: 'live',
+      },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/BinanceAiAgent',
+        type: 'code',
+      },
     ],
   },
   {
-    title: 'DevSnapshot',
-    label: 'Windows Desktop Utility',
-    tagline: 'Checkpoint your project before AI changes it.',
+    title: 'Hyperliquid AI Trading Agent',
+    label: 'Trading experiment',
+    tagline: 'Code-first signals with an AI analysis gate.',
     description:
-      'A private, offline Windows app that creates complete, integrity-verified ZIP snapshots of development projects before AI coding sessions, refactors, dependency upgrades, or migrations.',
-    stack: ['Python', 'PySide6', 'PyInstaller', 'Windows', 'GitHub Actions'],
-    highlights: ['Integrity-verified ZIPs', 'Private and offline', 'Microsoft Store release'],
-    image: '/projects/devsnapshot.png',
-    imagePosition: 'center 32%',
-    year: '2026',
-    status: 'Microsoft Store',
-    links: [
-      { label: 'Microsoft Store', href: 'https://apps.microsoft.com/detail/9PJC014G01TN?hl=en-us&gl=IE&ocid=pdpshare', type: 'live' },
-      { label: 'Source code', href: 'https://github.com/sharath2525/DevSnapshot', type: 'code' },
+      'An experimental Python trading agent combines technical signals across time frames with a Claude review step and risk checks before order execution.',
+    stack: [
+      'Python',
+      'Claude',
+      'Hyperliquid',
+      'Technical Analysis',
+      'Risk Controls',
     ],
-  },
-  {
-    title: 'IPO Fast Check',
-    label: 'Fintech Utility',
-    tagline: 'One IPO. One PAN. Quick allotment result.',
-    description:
-      'A fast, mobile-first product for checking Indian IPO allotment status and following live GMP, price bands, dates, lot sizes, and estimated listing prices.',
-    stack: ['Next.js', 'TypeScript', 'Cheerio', 'Server APIs', 'Vercel'],
-    highlights: ['Live IPO data', 'Privacy-first PAN flow', 'Registrar fallbacks'],
-    image: '/projects/ipoinfo.png',
-    imagePosition: 'center 28%',
-    year: '2026',
-    status: 'Live product',
-    links: [
-      { label: 'Live website', href: 'https://ipoinfo.online', type: 'live' },
-      { label: 'Source code', href: 'https://github.com/sharath2525/Ipoinfo', type: 'code' },
+    highlights: [
+      'Multi-timeframe signals',
+      'Fail-closed AI gate',
+      'Eight risk guards',
     ],
-  },
-  {
-    title: 'Claude Limit Guard',
-    label: 'Browser Extension',
-    tagline: 'Usage limits, exactly where they matter.',
-    description:
-      'A hardened Chrome and Edge extension that adds live Claude session and weekly usage bars with reset countdowns—without trackers, storage, or broad browser permissions.',
-    stack: ['JavaScript', 'Manifest V3', 'Claude API', 'Chrome', 'Edge'],
-    highlights: ['Zero permissions', 'No tracking', 'Live reset countdown'],
-    image: '/projects/claude-limit-guard.png',
-    imagePosition: 'center 52%',
+    image: '/projects/trading-bot-architecture.png',
+    imagePosition: 'center center',
     year: '2026',
-    status: 'Chrome Web Store',
+    status: 'Open source',
     links: [
-      { label: 'Chrome store', href: 'https://chromewebstore.google.com/detail/claude-limit-guard/njmlhjabppkblfpcepmikdnejoehdgki', type: 'live' },
-      { label: 'Source code', href: 'https://github.com/sharath2525/Claude-Limit-Guard', type: 'code' },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/Trading-bot',
+        type: 'code',
+      },
     ],
   },
   {
@@ -91,31 +84,108 @@ export const projects = [
     label: 'AI Productivity Extension',
     tagline: 'Carry useful context between AI conversations.',
     description:
-      'A Chrome extension that captures ChatGPT and Claude conversations, creates structured smart summaries, and injects reusable context into new chats.',
-    stack: ['JavaScript', 'Manifest V3', 'LLM APIs', 'Chrome Storage', 'PDF Export'],
-    highlights: ['Raw + smart capsules', 'Multi-provider APIs', 'Context injection'],
+      'This Chrome extension carries context between ChatGPT and Claude chats. It saves selected conversations locally and can use an LLM to summarize them for reuse.',
+    stack: [
+      'JavaScript',
+      'Manifest V3',
+      'LLM APIs',
+      'Chrome Storage',
+      'PDF Export',
+    ],
+    highlights: [
+      'Raw + smart capsules',
+      'Multi-provider APIs',
+      'Context injection',
+    ],
     image: '/projects/ai-context-capsule.png',
     imagePosition: 'center center',
     year: '2026',
     status: 'Open source',
     links: [
-      { label: 'Source code', href: 'https://github.com/sharath2525/AIContextCapsule', type: 'code' },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/AIContextCapsule',
+        type: 'code',
+      },
     ],
   },
   {
-    title: 'Hyperliquid AI Trading Agent',
-    label: 'Agentic Market System',
-    tagline: 'Code-first signals with an AI analysis gate.',
+    title: 'DevSnapshot',
+    label: 'Windows Desktop Utility',
+    tagline: 'Checkpoint your project before AI changes it.',
     description:
-      'A perpetual futures research and execution system where technical signals determine direction and risk, while Claude performs structured confluence analysis before qualified trades.',
-    stack: ['Python', 'Claude', 'Hyperliquid', 'Technical Analysis', 'Risk Controls'],
-    highlights: ['Multi-timeframe signals', 'Fail-closed AI gate', 'Eight risk guards'],
-    image: '/projects/trading-bot-architecture.png',
-    imagePosition: 'center center',
+      'This Windows utility saves a project before a refactor or AI edit. It creates a local ZIP archive and verifies its integrity without uploading files.',
+    stack: ['Python', 'PySide6', 'PyInstaller', 'Windows', 'GitHub Actions'],
+    highlights: [
+      'Integrity-verified ZIPs',
+      'Private and offline',
+      'Microsoft Store release',
+    ],
+    image: '/projects/devsnapshot.png',
+    imagePosition: 'center top',
     year: '2026',
-    status: 'Open source',
+    status: 'Microsoft Store',
     links: [
-      { label: 'Source code', href: 'https://github.com/sharath2525/Trading-bot', type: 'code' },
+      {
+        label: 'Microsoft Store',
+        href: 'https://apps.microsoft.com/detail/9PJC014G01TN?hl=en-us&gl=IE&ocid=pdpshare',
+        type: 'live',
+      },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/DevSnapshot',
+        type: 'code',
+      },
+    ],
+  },
+  {
+    title: 'IPO Fast Check',
+    label: 'Fintech Utility',
+    tagline: 'One IPO. One PAN. Quick allotment result.',
+    description:
+      'I built a Next.js app that checks Indian IPO allotments through registrar services and uses Cheerio to collect pricing and listing data.',
+    stack: ['Next.js', 'TypeScript', 'Cheerio', 'Server APIs', 'Vercel'],
+    highlights: [
+      'Live IPO data',
+      'Privacy-first PAN flow',
+      'Registrar fallbacks',
+    ],
+    image: '/projects/ipoinfo.png',
+    imagePosition: 'center 28%',
+    year: '2026',
+    status: 'Demo unavailable',
+    links: [
+      // Restore the live link once https://ipoinfo.online is reachable again.
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/Ipoinfo',
+        type: 'code',
+      },
+    ],
+  },
+  {
+    title: 'Claude Limit Guard',
+    label: 'Browser Extension',
+    tagline: 'Usage limits, exactly where they matter.',
+    description:
+      'I added session and weekly usage bars to Claude so users can see when limits reset without leaving a chat. The extension runs in Chrome and Edge.',
+    stack: ['JavaScript', 'Manifest V3', 'Claude API', 'Chrome', 'Edge'],
+    highlights: ['Zero permissions', 'No tracking', 'Live reset countdown'],
+    image: '/projects/claude-limit-guard.png',
+    imagePosition: 'center 52%',
+    year: '2026',
+    status: 'Chrome Web Store',
+    links: [
+      {
+        label: 'Chrome Web Store',
+        href: 'https://chromewebstore.google.com/detail/claude-limit-guard/njmlhjabppkblfpcepmikdnejoehdgki',
+        type: 'live',
+      },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/Claude-Limit-Guard',
+        type: 'code',
+      },
     ],
   },
   {
@@ -123,15 +193,23 @@ export const projects = [
     label: 'Base Mini App',
     tagline: 'Timed logic challenges with on-chain access.',
     description:
-      'A mobile-optimized IQ quiz mini app with multiple categories, wallet-aware profiles, Base payments, timed challenges, and detailed answer breakdowns.',
+      'I built a timed quiz app with Next.js and Wagmi. Players connect a wallet, use Base for entry payments and review answers after each round.',
     stack: ['Next.js', 'TypeScript', 'Base', 'Farcaster', 'Wagmi'],
-    highlights: ['Wallet integration', 'On-chain payments', 'Mobile-first quiz flow'],
+    highlights: [
+      'Wallet integration',
+      'On-chain payments',
+      'Mobile-first quiz flow',
+    ],
     image: '/projects/iq-quiz.png',
     imagePosition: 'center 22%',
     year: '2026',
     status: 'Open source',
     links: [
-      { label: 'Source code', href: 'https://github.com/sharath2525/v0-iq-quiz-base-app', type: 'code' },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/v0-iq-quiz-base-app',
+        type: 'code',
+      },
     ],
   },
   {
@@ -139,16 +217,28 @@ export const projects = [
     label: 'Portfolio Platform',
     tagline: 'A focused home for my engineering work.',
     description:
-      'A responsive, data-driven portfolio presenting applied GenAI projects, production experience, technical skills, and clear paths for recruiters to explore my work.',
+      'I built this site with TypeScript and Vinext. A shared project list keeps the homepage, gallery and case study links in sync.',
     stack: ['Next.js', 'TypeScript', 'Vinext', 'Vercel', 'Responsive UI'],
-    highlights: ['Data-driven content', 'Responsive project grid', 'SEO-ready metadata'],
+    highlights: [
+      'Data-driven content',
+      'Responsive project grid',
+      'SEO-ready metadata',
+    ],
     image: '/og.png',
     imagePosition: 'center center',
     year: '2026',
     status: 'Live website',
     links: [
-      { label: 'Live website', href: 'https://sharathchandra.co.in', type: 'live' },
-      { label: 'Source code', href: 'https://github.com/sharath2525/portfolio', type: 'code' },
+      {
+        label: 'Live website',
+        href: 'https://sharathchandra.co.in',
+        type: 'live',
+      },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/portfolio',
+        type: 'code',
+      },
     ],
   },
 ] as const;
@@ -160,9 +250,16 @@ export const hackathonWinner = {
   result: 'Winner',
   year: '2026',
   summary:
-    'A self-funding, economically aware AI agent that delivers live Binance market intelligence, issues machine-readable x402 invoices, verifies USDC settlement on-chain, and reinvests earned revenue through Binance MCP.',
+    'I built Agent Invoice for the Binance Agent OS Mini Hackathon to test whether a service could charge for individual reports and reinvest its earnings.',
   image: '/projects/agent-invoice.png',
-  stack: ['Node.js', 'Express', 'Binance MCP', 'x402 / B402', 'Ethers.js', 'WebSockets'],
+  stack: [
+    'Node.js',
+    'Express',
+    'Binance MCP',
+    'x402 / B402',
+    'Ethers.js',
+    'WebSockets',
+  ],
   capabilities: [
     'Five-signal deterministic market analysis using live Binance data',
     'HTTP 402 payment gating with machine-readable USDC invoices',
@@ -178,9 +275,9 @@ export const hackathonWinner = {
 
 export const skillGroups = [
   {
-    number: '01',
-    title: 'AI Systems',
-    description: 'Models, orchestration, embeddings, and interfaces for grounded AI products.',
+    title: 'LLM applications',
+    example:
+      'In AI Context Capsule I use LLM APIs to carry context between chats.',
     skills: [
       { name: 'Anthropic Claude', icon: '/skills/anthropic.svg' },
       { name: 'Google Gemini', icon: '/skills/googlegemini.svg' },
@@ -189,35 +286,40 @@ export const skillGroups = [
     ],
   },
   {
-    number: '02',
-    title: 'Automation & Backend',
-    description: 'APIs and workflows that turn repetitive operations into dependable systems.',
+    title: 'Programming & backend',
+    example: 'I use Python for DevSnapshot and TypeScript for web apps.',
+    skills: [
+      { name: 'Python', icon: '/skills/python.svg' },
+      { name: 'JavaScript', icon: '/skills/javascript.svg' },
+      { name: 'Flask', icon: '/skills/flask.svg' },
+      { name: '.NET', icon: '/skills/dotnet.svg' },
+    ],
+  },
+  {
+    title: 'Automation & integration',
+    example: 'I use n8n in personal workflows and Power Automate at work.',
     skills: [
       { name: 'n8n', icon: '/skills/n8n.svg' },
-      { name: 'Python', icon: '/skills/python.svg' },
-      { name: 'Flask', icon: '/skills/flask.svg' },
       { name: 'Streamlit', icon: '/skills/streamlit.svg' },
     ],
   },
   {
-    number: '03',
-    title: 'Software & Data',
-    description: 'Application code, data validation, deployment, and maintainable delivery.',
+    title: 'Data & development',
+    example:
+      'I validate production data with Oracle SQL and manage project code with Git.',
     skills: [
-      { name: 'JavaScript', icon: '/skills/javascript.svg' },
-      { name: '.NET', icon: '/skills/dotnet.svg' },
       { name: 'Oracle', icon: '/skills/oracle.svg' },
+      { name: 'Git', icon: '/skills/git.svg' },
       { name: 'Docker', icon: '/skills/docker.svg' },
     ],
   },
   {
-    number: '04',
-    title: 'Production Reliability',
-    description: 'Observability, incident response, safe delivery, and cloud foundations for dependable AI systems.',
+    title: 'Production reliability',
+    example:
+      'I use Dynatrace and Jira at Cognizant to investigate and track incidents.',
     skills: [
       { name: 'Linux', icon: '/skills/linux.svg' },
       { name: 'AWS', icon: '/skills/amazonwebservices.svg' },
-      { name: 'Git', icon: '/skills/git.svg' },
       { name: 'Jira', icon: '/skills/jira.svg' },
       { name: 'Dynatrace', icon: '/skills/dynatrace.svg' },
     ],
@@ -229,14 +331,12 @@ export const experience = {
   role: 'Jr. Software Engineer',
   location: 'Hyderabad, India',
   period: 'October 2024 — Present',
-  summary:
-    'Supporting healthcare applications in a GxP-regulated environment while improving operations through automation and applied generative AI.',
+  summary: 'I support healthcare applications in a GxP-regulated environment.',
   highlights: [
-    'Resolve P1–P3 incidents, service requests, and problem tickets through ServiceNow and JIRA while maintaining SLA discipline.',
-    'Use Dynatrace, application logs, alerts, transaction flows, and Oracle SQL to diagnose production issues and validate data.',
-    'Coordinate upgrades and releases, perform unit and integration testing, and support post-deployment production monitoring.',
-    'Build PowerShell and Power Automate workflows that reduce repetitive effort in support and application-upgrade operations.',
-    'Apply ChatGPT and Microsoft Copilot to log summarization, RCA documentation, and first-level triage experiments.',
+    'Investigate production incidents using Dynatrace traces, logs and Oracle SQL. Track fixes and service requests in ServiceNow and Jira.',
+    'Automate recurring support tasks and application upgrades with PowerShell and Power Automate.',
+    'Run unit and integration tests, coordinate releases and monitor applications after deployment.',
+    'Explore how AI summaries can help with initial incident triage and drafting root cause notes.',
   ],
 };
 
@@ -244,7 +344,6 @@ export const education = {
   degree: 'Bachelor of Technology, Information Technology',
   school: 'Vardhaman College of Engineering, Hyderabad',
   period: '2020 — 2024',
-  score: 'CGPA 7.03',
 };
 
 export const publication = {

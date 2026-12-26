@@ -4,6 +4,8 @@ import { profile } from '../content';
 
 export const metadata = {
   title: 'Projects | Sharath Chandra',
+  description:
+    'Browse Sharath Chandra’s software projects, technical notes, store releases and source code.',
   alternates: { canonical: '/projects' },
   openGraph: { title: 'Projects | Sharath Chandra', url: '/projects' },
 };
