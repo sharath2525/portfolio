@@ -1,30 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Code2, ExternalLink, Trophy } from 'lucide-react';
-import { projects } from './content';
+import { projects, notes } from '../data/projects';
 
-const notes: Record<string, [string, string]> = {
-  'Agent Invoice': [
-    'I separated report generation from access control. The server checks the on-chain transfer before releasing the report. The prototype depends on market data availability and network confirmation.',
-    'Request a report without paying and check that the response contains an invoice, with no report data.',
-  ],
-  'Hyperliquid AI Trading Agent': [
-    'The Python strategy sets direction and risk limits. Claude reviews the signals before execution, and the agent skips the trade if that review fails.',
-    'Use sample market data with execution disabled. Check that a failed review blocks the order.',
-  ],
-  DevSnapshot: [
-    'I used PySide6 for the Windows interface and kept file copying off the UI thread. Local archives keep code on the device but need enough free disk space.',
-    'Run the repository’s Python unit tests, then restore a sample ZIP into a separate folder and compare the files.',
-  ],
-  'AI Context Capsule': [
-    'I separated conversation capture from summarization. Raw text can be reused without a model request. Summaries send selected content to the configured provider and can omit details.',
-    'Use a sample chat to compare raw and summarized context. Check the connection error with an invalid test key.',
-  ],
-  'Claude Limit Guard': [
-    'I built a Manifest V3 extension that displays usage alongside the chat. It relies on Claude’s usage response and interface, which can change.',
-    'Refresh the usage bars and compare both reset times with Claude’s usage page.',
-  ],
-};
 export function Cards({ featured = false }) {
   return (
     <div className="cards">

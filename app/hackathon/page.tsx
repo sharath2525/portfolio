@@ -11,7 +11,8 @@ import {
   Trophy,
   WalletCards,
 } from 'lucide-react';
-import { hackathonWinner, profile } from '../content';
+import { hackathonWinner } from '../data/projects';
+import { profile } from '../data/profile';
 
 export const metadata: Metadata = {
   title: 'Agent Invoice — Binance Agent OS Hackathon Winner | Sharath Chandra',

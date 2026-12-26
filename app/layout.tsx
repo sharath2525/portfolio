@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Link from 'next/link';
-import { Circuits } from './circuits';
-import { ThemeSwitch, PageMotion } from './controls';
-import { profile } from './content';
+import { Circuits } from './components/illustrations/Circuits';
+import { ThemeSwitch, PageMotion } from './components/Controls';
+import { profile } from './data/profile';
 import { siteUrl } from './site-config';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });

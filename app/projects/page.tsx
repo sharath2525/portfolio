@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { Cards } from '../cards';
-import { profile } from '../content';
+import { Cards } from '../components/ProjectCards';
+import { profile } from '../data/profile';
 
 export const metadata = {
   title: 'Projects | Sharath Chandra',

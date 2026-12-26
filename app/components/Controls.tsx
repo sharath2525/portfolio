@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { profile } from './content';
+import { profile } from '../data/profile';
 
 export function ThemeSwitch() {
   return (

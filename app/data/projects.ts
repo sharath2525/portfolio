@@ -1,18 +1,6 @@
-export const profile = {
-  name: 'Donthula Sharath Chandra',
-  shortName: 'Sharath Chandra',
-  role: 'Jr. Software Engineer',
-  availability: 'Open to AI engineering, ML, GenAI and cloud roles', // Use an empty string to hide this.
-  targetRole: 'Applied GenAI, LLM Applications & AI Automation',
-  location: 'Hyderabad, India',
-  email: 'donthulasharath25@gmail.com',
-  github: 'https://github.com/sharath2525',
-  linkedin: 'https://www.linkedin.com/in/sharath-chandra-d/',
-};
-
 // ADDING A PROJECT
 // 1. Copy one complete object inside this array.
-// 2. Change its title, text, image, stack, highlights, status, and links.
+// 2. Change its title, text, image, stack, status, and links.
 // 3. Save the project screenshot inside public/projects and use its path below.
 // 4. Move complete objects up or down to change the display order.
 // 5. Adjust imagePosition when the important part of a screenshot is not centered.
@@ -20,18 +8,11 @@ export const profile = {
 export const projects = [
   {
     title: 'Agent Invoice',
-    label: 'Self-Funding AI Agent',
     recognition: 'Binance Agent OS Hackathon Winner · Track A',
     caseStudy: '/hackathon',
-    tagline: 'Market intelligence that earns and reinvests.',
     description:
       'I built a service for buying individual market reports. It analyzes Binance data and verifies USDC payments before unlocking each report.',
     stack: ['Node.js', 'Express', 'Binance MCP', 'x402', 'Ethers.js'],
-    highlights: [
-      'Five-signal market analysis',
-      'On-chain USDC verification',
-      'Autonomous reinvestment loop',
-    ],
     image: '/projects/agent-invoice.png',
     imagePosition: 'center 48%',
     year: '2026',
@@ -51,8 +32,6 @@ export const projects = [
   },
   {
     title: 'Hyperliquid AI Trading Agent',
-    label: 'Trading experiment',
-    tagline: 'Code-first signals with an AI analysis gate.',
     description:
       'An experimental Python trading agent combines technical signals across time frames with a Claude review step and risk checks before order execution.',
     stack: [
@@ -61,11 +40,6 @@ export const projects = [
       'Hyperliquid',
       'Technical Analysis',
       'Risk Controls',
-    ],
-    highlights: [
-      'Multi-timeframe signals',
-      'Fail-closed AI gate',
-      'Eight risk guards',
     ],
     image: '/projects/trading-bot-architecture.png',
     imagePosition: 'center center',
@@ -81,8 +55,6 @@ export const projects = [
   },
   {
     title: 'AI Context Capsule',
-    label: 'AI Productivity Extension',
-    tagline: 'Carry useful context between AI conversations.',
     description:
       'This Chrome extension carries context between ChatGPT and Claude chats. It saves selected conversations locally and can use an LLM to summarize them for reuse.',
     stack: [
@@ -91,11 +63,6 @@ export const projects = [
       'LLM APIs',
       'Chrome Storage',
       'PDF Export',
-    ],
-    highlights: [
-      'Raw + smart capsules',
-      'Multi-provider APIs',
-      'Context injection',
     ],
     image: '/projects/ai-context-capsule.png',
     imagePosition: 'center center',
@@ -111,16 +78,9 @@ export const projects = [
   },
   {
     title: 'DevSnapshot',
-    label: 'Windows Desktop Utility',
-    tagline: 'Checkpoint your project before AI changes it.',
     description:
       'This Windows utility saves a project before a refactor or AI edit. It creates a local ZIP archive and verifies its integrity without uploading files.',
     stack: ['Python', 'PySide6', 'PyInstaller', 'Windows', 'GitHub Actions'],
-    highlights: [
-      'Integrity-verified ZIPs',
-      'Private and offline',
-      'Microsoft Store release',
-    ],
     image: '/projects/devsnapshot.png',
     imagePosition: 'center top',
     year: '2026',
@@ -140,16 +100,9 @@ export const projects = [
   },
   {
     title: 'IPO Fast Check',
-    label: 'Fintech Utility',
-    tagline: 'One IPO. One PAN. Quick allotment result.',
     description:
       'I built a Next.js app that checks Indian IPO allotments through registrar services and uses Cheerio to collect pricing and listing data.',
     stack: ['Next.js', 'TypeScript', 'Cheerio', 'Server APIs', 'Vercel'],
-    highlights: [
-      'Live IPO data',
-      'Privacy-first PAN flow',
-      'Registrar fallbacks',
-    ],
     image: '/projects/ipoinfo.png',
     imagePosition: 'center 28%',
     year: '2026',
@@ -165,12 +118,9 @@ export const projects = [
   },
   {
     title: 'Claude Limit Guard',
-    label: 'Browser Extension',
-    tagline: 'Usage limits, exactly where they matter.',
     description:
       'I added session and weekly usage bars to Claude so users can see when limits reset without leaving a chat. The extension runs in Chrome and Edge.',
     stack: ['JavaScript', 'Manifest V3', 'Claude API', 'Chrome', 'Edge'],
-    highlights: ['Zero permissions', 'No tracking', 'Live reset countdown'],
     image: '/projects/claude-limit-guard.png',
     imagePosition: 'center 52%',
     year: '2026',
@@ -190,16 +140,9 @@ export const projects = [
   },
   {
     title: 'IQ Quiz Contest',
-    label: 'Base Mini App',
-    tagline: 'Timed logic challenges with on-chain access.',
     description:
       'I built a timed quiz app with Next.js and Wagmi. Players connect a wallet, use Base for entry payments and review answers after each round.',
     stack: ['Next.js', 'TypeScript', 'Base', 'Farcaster', 'Wagmi'],
-    highlights: [
-      'Wallet integration',
-      'On-chain payments',
-      'Mobile-first quiz flow',
-    ],
     image: '/projects/iq-quiz.png',
     imagePosition: 'center 22%',
     year: '2026',
@@ -214,16 +157,9 @@ export const projects = [
   },
   {
     title: 'Sharath Chandra Portfolio',
-    label: 'Portfolio Platform',
-    tagline: 'A focused home for my engineering work.',
     description:
       'I built this site with TypeScript and Vinext. A shared project list keeps the homepage, gallery and case study links in sync.',
     stack: ['Next.js', 'TypeScript', 'Vinext', 'Vercel', 'Responsive UI'],
-    highlights: [
-      'Data-driven content',
-      'Responsive project grid',
-      'SEO-ready metadata',
-    ],
     image: '/og.png',
     imagePosition: 'center center',
     year: '2026',
@@ -273,81 +209,25 @@ export const hackathonWinner = {
   },
 } as const;
 
-export const skillGroups = [
-  {
-    title: 'LLM applications',
-    example:
-      'In AI Context Capsule I use LLM APIs to carry context between chats.',
-    skills: [
-      { name: 'Anthropic Claude', icon: '/skills/anthropic.svg' },
-      { name: 'Google Gemini', icon: '/skills/googlegemini.svg' },
-      { name: 'LangChain', icon: '/skills/langchain.svg' },
-      { name: 'Hugging Face', icon: '/skills/huggingface.svg' },
-    ],
-  },
-  {
-    title: 'Programming & backend',
-    example: 'I use Python for DevSnapshot and TypeScript for web apps.',
-    skills: [
-      { name: 'Python', icon: '/skills/python.svg' },
-      { name: 'JavaScript', icon: '/skills/javascript.svg' },
-      { name: 'Flask', icon: '/skills/flask.svg' },
-      { name: '.NET', icon: '/skills/dotnet.svg' },
-    ],
-  },
-  {
-    title: 'Automation & integration',
-    example: 'I use n8n in personal workflows and Power Automate at work.',
-    skills: [
-      { name: 'n8n', icon: '/skills/n8n.svg' },
-      { name: 'Streamlit', icon: '/skills/streamlit.svg' },
-    ],
-  },
-  {
-    title: 'Data & development',
-    example:
-      'I validate production data with Oracle SQL and manage project code with Git.',
-    skills: [
-      { name: 'Oracle', icon: '/skills/oracle.svg' },
-      { name: 'Git', icon: '/skills/git.svg' },
-      { name: 'Docker', icon: '/skills/docker.svg' },
-    ],
-  },
-  {
-    title: 'Production reliability',
-    example:
-      'I use Dynatrace and Jira at Cognizant to investigate and track incidents.',
-    skills: [
-      { name: 'Linux', icon: '/skills/linux.svg' },
-      { name: 'AWS', icon: '/skills/amazonwebservices.svg' },
-      { name: 'Jira', icon: '/skills/jira.svg' },
-      { name: 'Dynatrace', icon: '/skills/dynatrace.svg' },
-    ],
-  },
-] as const;
-
-export const experience = {
-  company: 'Cognizant Technology Solutions',
-  role: 'Jr. Software Engineer',
-  location: 'Hyderabad, India',
-  period: 'October 2024 — Present',
-  summary: 'I support healthcare applications in a GxP-regulated environment.',
-  highlights: [
-    'Investigate production incidents using Dynatrace traces, logs and Oracle SQL. Track fixes and service requests in ServiceNow and Jira.',
-    'Automate recurring support tasks and application upgrades with PowerShell and Power Automate.',
-    'Run unit and integration tests, coordinate releases and monitor applications after deployment.',
-    'Explore how AI summaries can help with initial incident triage and drafting root cause notes.',
+export const notes: Record<string, [string, string]> = {
+  'Agent Invoice': [
+    'I separated report generation from access control. The server checks the on-chain transfer before releasing the report. The prototype depends on market data availability and network confirmation.',
+    'Request a report without paying and check that the response contains an invoice, with no report data.',
   ],
-};
-
-export const education = {
-  degree: 'Bachelor of Technology, Information Technology',
-  school: 'Vardhaman College of Engineering, Hyderabad',
-  period: '2020 — 2024',
-};
-
-export const publication = {
-  title: 'Personalized Mental Health Analysis Using AI',
-  venue: 'IEEE ADICS International Conference',
-  year: '2024',
+  'Hyperliquid AI Trading Agent': [
+    'The Python strategy sets direction and risk limits. Claude reviews the signals before execution, and the agent skips the trade if that review fails.',
+    'Use sample market data with execution disabled. Check that a failed review blocks the order.',
+  ],
+  DevSnapshot: [
+    'I used PySide6 for the Windows interface and kept file copying off the UI thread. Local archives keep code on the device but need enough free disk space.',
+    'Run the repository’s Python unit tests, then restore a sample ZIP into a separate folder and compare the files.',
+  ],
+  'AI Context Capsule': [
+    'I separated conversation capture from summarization. Raw text can be reused without a model request. Summaries send selected content to the configured provider and can omit details.',
+    'Use a sample chat to compare raw and summarized context. Check the connection error with an invalid test key.',
+  ],
+  'Claude Limit Guard': [
+    'I built a Manifest V3 extension that displays usage alongside the chat. It relies on Claude’s usage response and interface, which can change.',
+    'Refresh the usage bars and compare both reset times with Claude’s usage page.',
+  ],
 };

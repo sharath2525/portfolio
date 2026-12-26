@@ -10,20 +10,15 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  education,
-  experience,
-  hackathonWinner,
-  profile,
-  projects,
-  publication,
-  skillGroups,
-} from './content';
+import { education, experience, publication } from './data/experience';
+import { projects, hackathonWinner } from './data/projects';
+import { profile } from './data/profile';
+import { skillGroups, learning } from './data/skills';
 import { siteUrl } from './site-config';
-import { Cards } from './cards';
-import { Contributions, HyderabadTime } from './controls';
-import { Engineering } from './engineering';
-import { Skyline } from './skyline';
+import { Cards } from './components/ProjectCards';
+import { Contributions, HyderabadTime } from './components/Controls';
+import { Engineering } from './components/Engineering';
+import { Skyline } from './components/illustrations/Skyline';
 
 const structuredProfile = {
   '@context': 'https://schema.org',
@@ -66,23 +61,14 @@ export default function Home() {
             {profile.shortName}
             <span>.</span>
           </h1>
-          <strong className="role">Software Engineer</strong>
-          <div className="employment">
-            Currently at Cognizant · 2+ years of experience
-          </div>
-          <div className="specialties">
-            Applied AI, Generative AI &amp; Automation
-          </div>
+          <strong className="role">{profile.headline}</strong>
+          <div className="employment">{profile.employment}</div>
+          <div className="specialties">{profile.specialties}</div>
           <small className="location">
             <MapPin size={15} />
             {profile.location} · <HyderabadTime />
           </small>
-          <p>
-            I&apos;m a software engineer with over two years of experience in
-            enterprise applications, production reliability and automation.
-            Outside work, I build LLM-powered applications, developer tools and
-            browser extensions.
-          </p>
+          <p>{profile.introduction}</p>
           <div className="social">
             <a download href="/sharath-chandra-resume.pdf">
               <FileText />
@@ -135,14 +121,11 @@ export default function Home() {
           ))}
           <div className="skill learning">
             <h3>Currently learning</h3>
-            <p>
-              I’m exploring how retrieval and prompt changes affect the quality
-              of LLM responses.
-            </p>
+            <p>{learning.description}</p>
             <div className="tags">
-              <span>LangGraph</span>
-              <span>Vector search</span>
-              <span>Prompt evaluation</span>
+              {learning.topics.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
             </div>
           </div>
         </div>
@@ -151,7 +134,7 @@ export default function Home() {
         <div className="line">
           <h2>GitHub Activity</h2>
           <a className="text" href={profile.github}>
-            @sharath2525 <ExternalLink />
+            @{new URL(profile.github).pathname.slice(1)} <ExternalLink />
           </a>
         </div>
         <Contributions />

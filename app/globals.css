@@ -446,20 +446,6 @@ ul {
   height: auto;
   border: 1px solid var(--line);
 }
-.skill {
-  display: grid;
-  grid-template-columns: 195px 1fr;
-  align-items: center;
-  margin: 17px 0;
-  gap: 10px;
-}
-.skill strong {
-  font-weight: 550;
-  font-size: 0.94rem;
-}
-.skill div {
-  gap: 8px 18px;
-}
 .skill span {
   font-size: 0.92rem;
   gap: 7px;
@@ -516,9 +502,6 @@ footer {
   .intro {
     grid-template-columns: 1.55fr 1fr;
     gap: 12px;
-  }
-  .skill {
-    grid-template-columns: 1fr;
   }
   .social a {
     padding: 8px 10px;
@@ -742,9 +725,6 @@ nav a:is(:hover, :focus-visible) {
     background-color 0.22s,
     color 0.22s;
 }
-.preview {
-  overflow: hidden;
-}
 @media (hover: hover) {
   .skill span:hover,
   .social a:hover {
@@ -828,11 +808,6 @@ nav a[aria-current] {
   }
   .skill span:hover img {
     transform: scale(1.1);
-  }
-}
-@media (min-width: 801px) {
-  .skill {
-    grid-template-columns: 295px 1fr;
   }
 }
 .tip {

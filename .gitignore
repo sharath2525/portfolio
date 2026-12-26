@@ -47,6 +47,7 @@ Thumbs.db
 .npmrc.local
 
 # private local documentation
+/docs/
 /LOCAL.md
 /LOCAL-DEPLOYMENT.md
 
