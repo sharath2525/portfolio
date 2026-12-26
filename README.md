@@ -2,7 +2,7 @@
 
 ### Software Engineer | Applied GenAI, LLM Applications & AI Automation
 
-[LinkedIn](https://linkedin.com/in/d-sharath-chandra) · [GitHub](https://github.com/sharath2525) · [Email](mailto:donthulasharath25@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/sharath-chandra-d/) · [GitHub](https://github.com/sharath2525) · [Email](mailto:donthulasharath25@gmail.com)
 
 ![Sharath Chandra's GenAI engineering portfolio](public/og.png)
 
@@ -101,5 +101,5 @@ I am open to opportunities as a **GenAI Engineer**, **Applied AI Engineer**, **L
 ## Contact
 
 - Email: [donthulasharath25@gmail.com](mailto:donthulasharath25@gmail.com)
-- LinkedIn: [linkedin.com/in/d-sharath-chandra](https://linkedin.com/in/d-sharath-chandra)
+- LinkedIn: [linkedin.com/in/sharath-chandra-d](https://www.linkedin.com/in/sharath-chandra-d/)
 - GitHub: [github.com/sharath2525](https://github.com/sharath2525)

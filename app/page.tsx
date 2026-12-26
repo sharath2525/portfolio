@@ -97,8 +97,14 @@ export default function Home() {
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
               <b aria-hidden="true">in</b>LinkedIn
             </a>
-            <a href={'mailto:' + profile.email}>
-              <Mail />
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Email Sharath in Gmail (opens in a new tab)"
+              title="Compose in Gmail"
+            >
+              <Mail aria-hidden />
               Email
             </a>
           </div>

@@ -7,7 +7,7 @@ export const profile = {
   location: 'Hyderabad, India',
   email: 'donthulasharath25@gmail.com',
   github: 'https://github.com/sharath2525',
-  linkedin: 'https://linkedin.com/in/d-sharath-chandra',
+  linkedin: 'https://www.linkedin.com/in/sharath-chandra-d/',
 };
 
 // ADDING A PROJECT
