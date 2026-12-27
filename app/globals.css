@@ -1152,3 +1152,33 @@ nav a[aria-current] {
     opacity: 1;
   }
 }
+
+.credential {
+  display: grid;
+  grid-template-columns: min(28%, 110px) 1fr;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 20px);
+  padding: clamp(14px, 1.5vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 0.18s;
+}
+.credential:is(:hover, :focus-visible) {
+  border-color: var(--green);
+}
+.credential img {
+  width: 100%;
+  height: auto;
+}
+.credential strong {
+  color: var(--green);
+  font-size: 0.84rem;
+}
+.credential :is(h2, h3) {
+  margin: 4px 0 10px;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}

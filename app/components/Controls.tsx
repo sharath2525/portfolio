@@ -194,7 +194,8 @@ export function PageMotion() {
       document.querySelectorAll<HTMLAnchorElement>('nav a'),
     );
     const update = () => {
-      let current = path === '/' ? '#about' : '#work';
+      let current =
+        path === '/' ? '#about' : path === '/certificates' ? '' : '#work';
       if (path === '/') {
         for (const a of links) {
           const el = document.getElementById(a.hash.slice(1));

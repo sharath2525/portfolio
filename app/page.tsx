@@ -1,3 +1,5 @@
+import { CertificateCards } from './components/CertificateCards';
+import { certificates } from './data/certificates';
 import {
   FileText,
   Mail,
@@ -130,15 +132,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="github">
-        <div className="line">
-          <h2>GitHub Activity</h2>
-          <a className="text" href={profile.github}>
-            @{new URL(profile.github).pathname.slice(1)} <ExternalLink />
-          </a>
-        </div>
-        <Contributions />
-      </section>
       <section id="work">
         <div className="line">
           <h2>Featured Projects</h2>
@@ -153,6 +146,24 @@ export default function Home() {
         >
           View all repositories on GitHub
         </a>
+      </section>
+      <section id="github">
+        <div className="line">
+          <h2>GitHub Activity</h2>
+          <a className="text" href={profile.github}>
+            @{new URL(profile.github).pathname.slice(1)} <ExternalLink />
+          </a>
+        </div>
+        <Contributions />
+      </section>
+      <section id="certificates">
+        <div className="line">
+          <h2>Featured Certificates</h2>
+          <Link className="text" href="/certificates">
+            All certificates ({certificates.length})
+          </Link>
+        </div>
+        <CertificateCards featured />
       </section>
       <Engineering />
       <section id="experience">

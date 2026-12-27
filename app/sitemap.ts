@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
+    { url: new URL('/certificates', siteUrl).href },
     { url: new URL('/projects', siteUrl).href },
     { url: new URL('/hackathon', siteUrl).href },
   ];
