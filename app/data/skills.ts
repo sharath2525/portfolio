@@ -1,8 +1,14 @@
+import {
+  FileCode2,
+  Server,
+  Route,
+  Terminal,
+  Workflow,
+  Tickets,
+} from 'lucide-react';
 export const skillGroups = [
   {
     title: 'LLM applications',
-    example:
-      'In AI Context Capsule I use LLM APIs to carry context between chats.',
     skills: [
       { name: 'Anthropic Claude', icon: '/skills/anthropic.svg' },
       { name: 'Google Gemini', icon: '/skills/googlegemini.svg' },
@@ -11,40 +17,46 @@ export const skillGroups = [
     ],
   },
   {
-    title: 'Programming & backend',
-    example: 'I use Python for DevSnapshot and TypeScript for web apps.',
+    title: 'Programming',
     skills: [
       { name: 'Python', icon: '/skills/python.svg' },
       { name: 'JavaScript', icon: '/skills/javascript.svg' },
+      { name: 'TypeScript', symbol: FileCode2 },
+    ],
+  },
+  {
+    title: 'Backend & tools',
+    skills: [
+      { name: 'Node.js', symbol: Server },
+      { name: 'Express', symbol: Route },
+      { name: 'Streamlit', icon: '/skills/streamlit.svg' },
       { name: 'Flask', icon: '/skills/flask.svg' },
       { name: '.NET', icon: '/skills/dotnet.svg' },
     ],
   },
   {
     title: 'Automation & integration',
-    example: 'I use n8n in personal workflows and Power Automate at work.',
     skills: [
       { name: 'n8n', icon: '/skills/n8n.svg' },
-      { name: 'Streamlit', icon: '/skills/streamlit.svg' },
+      { name: 'PowerShell', symbol: Terminal },
+      { name: 'Power Automate', symbol: Workflow },
     ],
   },
   {
-    title: 'Data & development',
-    example:
-      'I validate production data with Oracle SQL and manage project code with Git.',
+    title: 'Cloud & DevOps',
     skills: [
-      { name: 'Oracle', icon: '/skills/oracle.svg' },
       { name: 'Git', icon: '/skills/git.svg' },
       { name: 'Docker', icon: '/skills/docker.svg' },
+
+      { name: 'Linux', icon: '/skills/linux.svg' },
+      { name: 'AWS', icon: '/skills/amazonwebservices.svg' },
     ],
   },
   {
     title: 'Production reliability',
-    example:
-      'I use Dynatrace and Jira at Cognizant to investigate and track incidents.',
     skills: [
-      { name: 'Linux', icon: '/skills/linux.svg' },
-      { name: 'AWS', icon: '/skills/amazonwebservices.svg' },
+      { name: 'Oracle SQL', icon: '/skills/oracle.svg' },
+      { name: 'ServiceNow', symbol: Tickets },
       { name: 'Jira', icon: '/skills/jira.svg' },
       { name: 'Dynatrace', icon: '/skills/dynatrace.svg' },
     ],
@@ -52,7 +64,14 @@ export const skillGroups = [
 ] as const;
 
 export const learning = {
-  description:
-    'I’m exploring how retrieval and prompt changes affect the quality of LLM responses.',
-  topics: ['LangGraph', 'Vector search', 'Prompt evaluation'],
+  context:
+    'I’ve experimented with retrieval-augmented generation in personal document Q&A and incident triage projects.',
+  topics: [
+    'RAG evaluation',
+    'LangGraph',
+    'Vector search',
+    'Prompt evaluation',
+    'Machine learning',
+    'Cloud AI',
+  ],
 };

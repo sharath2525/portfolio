@@ -112,6 +112,7 @@ export default function HackathonWinnerPage() {
           </a>
         </div>
         <Image
+          unoptimized
           className="case-image"
           src={item.image}
           alt="Agent Invoice market analyzer and invoice screen"

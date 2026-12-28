@@ -19,7 +19,6 @@ import { skillGroups, learning } from './data/skills';
 import { siteUrl } from './site-config';
 import { Cards } from './components/ProjectCards';
 import { Contributions, HyderabadTime } from './components/Controls';
-import { Engineering } from './components/Engineering';
 import { Skyline } from './components/illustrations/Skyline';
 
 const structuredProfile = {
@@ -30,7 +29,7 @@ const structuredProfile = {
   email: `mailto:${profile.email}`,
   jobTitle: profile.role,
   description:
-    'Software engineer working on enterprise applications, automation and developer tools.',
+    'Software developer working on enterprise applications, automation and developer tools.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Hyderabad',
@@ -39,11 +38,8 @@ const structuredProfile = {
   sameAs: [profile.github, profile.linkedin],
   knowsAbout: [
     'Generative AI',
-    'Retrieval-Augmented Generation',
     'AI agents',
     'LLM applications',
-    'Prompt engineering',
-    'LLM evaluation',
     'Python',
     'n8n',
     'Production reliability',
@@ -63,15 +59,15 @@ export default function Home() {
             {profile.shortName}
             <span>.</span>
           </h1>
-          <strong className="role">{profile.headline}</strong>
-          <div className="employment">{profile.employment}</div>
+          <strong className="role">{profile.role}</strong>
           <div className="specialties">{profile.specialties}</div>
           <small className="location">
             <MapPin size={15} />
-            {profile.location} · <HyderabadTime />
+            {profile.location} · <HyderabadTime /> · {profile.employment}
           </small>
           <p>{profile.introduction}</p>
           <div className="social">
+            <a href="#work">View my work ↓</a>
             <a download href="/sharath-chandra-resume.pdf">
               <FileText />
               Resume
@@ -85,13 +81,7 @@ export default function Home() {
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
               <b aria-hidden="true">in</b>LinkedIn
             </a>
-            <a
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Email Sharath in Gmail (opens in a new tab)"
-              title="Compose in Gmail"
-            >
+            <a href={'mailto:' + profile.email}>
               <Mail aria-hidden />
               Email
             </a>
@@ -99,42 +89,11 @@ export default function Home() {
         </div>
         <div className="art">
           <Skyline />
-          {profile.availability && (
-            <small className="available">{profile.availability}</small>
-          )}
-        </div>
-      </section>
-      <section id="skills">
-        <h2>Technical Skills</h2>
-        <div className="skill-grid">
-          {skillGroups.map((g) => (
-            <div key={g.title} className="skill">
-              <h3>{g.title}</h3>
-              <p>{g.example}</p>
-              <div>
-                {g.skills.map((skill) => (
-                  <span key={skill.name}>
-                    <Image src={skill.icon} width={22} height={22} alt="" />
-                    {skill.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-          <div className="skill learning">
-            <h3>Currently learning</h3>
-            <p>{learning.description}</p>
-            <div className="tags">
-              {learning.topics.map((topic) => (
-                <span key={topic}>{topic}</span>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
       <section id="work">
         <div className="line">
-          <h2>Featured Projects</h2>
+          <h2>Selected Work</h2>
           <Link className="text" href="/projects">
             All projects ({projects.length})
           </Link>
@@ -147,25 +106,6 @@ export default function Home() {
           View all repositories on GitHub
         </a>
       </section>
-      <section id="github">
-        <div className="line">
-          <h2>GitHub Activity</h2>
-          <a className="text" href={profile.github}>
-            @{new URL(profile.github).pathname.slice(1)} <ExternalLink />
-          </a>
-        </div>
-        <Contributions />
-      </section>
-      <section id="certificates">
-        <div className="line">
-          <h2>Featured Certificates</h2>
-          <Link className="text" href="/certificates">
-            All certificates ({certificates.length})
-          </Link>
-        </div>
-        <CertificateCards featured />
-      </section>
-      <Engineering />
       <section id="experience">
         <h2>Professional Experience</h2>
         <div className="entry">
@@ -174,10 +114,10 @@ export default function Home() {
           </span>
           <div>
             <div className="line">
-              <h3>{experience.company}</h3>
+              <h3>{experience.role}</h3>
               <small>{experience.period}</small>
             </div>
-            <strong>{experience.role}</strong> · {experience.location}
+            {experience.location}
             <p>{experience.summary}</p>
             <ul className="contributions">
               {experience.highlights.map((item) => (
@@ -187,9 +127,54 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="award">
-        <h2>Achievements</h2>
-        <div className="entry">
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <div className="skill-grid">
+          {skillGroups.map((g) => (
+            <div key={g.title} className="skill">
+              <h3>{g.title}</h3>
+
+              <div>
+                {g.skills.map((skill) => (
+                  <span key={skill.name}>
+                    {'icon' in skill ? (
+                      <Image
+                        unoptimized
+                        src={skill.icon}
+                        width={20}
+                        height={20}
+                        alt=""
+                      />
+                    ) : (
+                      <skill.symbol className="skill-symbol" aria-hidden />
+                    )}
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="skill learning">
+            <h3>Currently learning</h3>
+
+            <div className="tags">
+              <small className="learning-context">{learning.context}</small>
+              {learning.topics.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="certificates">
+        <div className="line">
+          <h2>Certifications &amp; Achievements</h2>
+          <Link className="text" href="/certificates">
+            All certificates ({certificates.length})
+          </Link>
+        </div>
+        <CertificateCards featured />
+        <div id="award" className="entry">
           <span className="icon">
             <Trophy />
           </span>
@@ -206,7 +191,7 @@ export default function Home() {
         </div>
       </section>
       <section id="research">
-        <h2>Research &amp; Publications</h2>
+        <h2>Research &amp; Education</h2>
         <div className="entry">
           <span className="icon">
             <BookOpen />
@@ -216,13 +201,13 @@ export default function Home() {
               <h3>{publication.title}</h3>
               <small>{publication.year}</small>
             </div>
-            {publication.venue}
+            {publication.venue} ·{' '}
+            <a className="text" href={publication.url}>
+              View paper <ExternalLink aria-hidden />
+            </a>
           </div>
         </div>
-      </section>
-      <section id="education">
-        <h2>Education</h2>
-        <div className="entry">
+        <div id="education" className="entry">
           <span className="icon">
             <GraduationCap />
           </span>
@@ -235,9 +220,22 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section id="github">
+        <div className="line">
+          <h2>GitHub Activity</h2>
+          <a className="text" href={profile.github}>
+            @{new URL(profile.github).pathname.slice(1)} <ExternalLink />
+          </a>
+        </div>
+        <Contributions />
+      </section>
       <section id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Contact</h2>
         <div className="links">
+          <a download href="/sharath-chandra-resume.pdf">
+            <FileText />
+            Resume
+          </a>
           <a href={'mailto:' + profile.email}>
             <Mail aria-hidden />
             {profile.email}

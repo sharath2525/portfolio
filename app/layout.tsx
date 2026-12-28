@@ -15,33 +15,33 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Sharath Chandra | Software Engineer',
+  title: 'Sharath Chandra | Software Developer',
   description:
-    'Portfolio of Sharath Chandra, a software engineer building backend systems, developer tools and AI applications.',
+    'Portfolio of Sharath Chandra, a software developer building backend systems, developer tools and AI applications.',
 
   authors: [{ name: 'Donthula Sharath Chandra', url: siteUrl }],
   creator: 'Donthula Sharath Chandra',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Sharath Chandra | Software Engineer',
+    title: 'Sharath Chandra | Software Developer',
     description:
       'Engineering projects, browser extensions and experience supporting enterprise applications.',
     type: 'website',
     url: siteUrl,
-    siteName: 'Sharath Chandra — Software Engineer',
+    siteName: 'Sharath Chandra — Software Developer',
     images: [
       {
         url: '/og.png',
         width: 1672,
         height: 941,
-        alt: 'Sharath Chandra — Software Engineer',
+        alt: 'Sharath Chandra — Software Developer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sharath Chandra | Software Engineer',
+    title: 'Sharath Chandra | Software Developer',
     description:
       'Engineering projects, browser extensions and experience supporting enterprise applications.',
     images: ['/og.png'],
@@ -62,21 +62,21 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
         <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body id="top" className={`${geistSans.variable} ${geistMono.variable}`}>
         <Circuits />
         <PageMotion />
         <a className="skip" href="#main-content">
           Skip to content
         </a>
-        <header id="top">
+        <header>
           <Link className="mark" href="/" aria-label="Sharath Chandra home">
             DSC<span>.</span>
           </Link>
           <nav>
             <Link href="/#about">About</Link>
-            <Link href="/#skills">Skills</Link>
             <Link href="/#work">Projects</Link>
             <Link href="/#experience">Experience</Link>
+            <Link href="/#skills">Skills</Link>
             <Link href="/#contact">Contact</Link>
           </nav>
           <ThemeSwitch />

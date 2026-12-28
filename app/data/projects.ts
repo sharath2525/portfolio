@@ -11,7 +11,7 @@ export const projects = [
     recognition: 'Binance Agent OS Hackathon Winner · Track A',
     caseStudy: '/hackathon',
     description:
-      'I built a service for buying individual market reports. It analyzes Binance data and verifies USDC payments before unlocking each report.',
+      'I built a pay-per-report service with Binance MCP. The server checks each USDC transfer on-chain before releasing the market analysis.',
     stack: ['Node.js', 'Express', 'Binance MCP', 'x402', 'Ethers.js'],
     image: '/projects/agent-invoice.png',
     imagePosition: 'center 48%',
@@ -26,6 +26,51 @@ export const projects = [
       {
         label: 'Source code',
         href: 'https://github.com/sharath2525/BinanceAiAgent',
+        type: 'code',
+      },
+    ],
+  },
+  {
+    title: 'AI Context Capsule',
+    description:
+      'Move selected messages between ChatGPT and Claude as raw text or an LLM summary.',
+    stack: [
+      'JavaScript',
+      'Manifest V3',
+      'LLM APIs',
+      'Chrome Storage',
+      'PDF Export',
+    ],
+    image: '/projects/ai-context-capsule.png',
+    imagePosition: 'center center',
+    year: '2026',
+    status: 'Open source',
+    links: [
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/AIContextCapsule',
+        type: 'code',
+      },
+    ],
+  },
+  {
+    title: 'DevSnapshot',
+    description:
+      'Create a verified local ZIP before a refactor or AI edit, without uploading project files.',
+    stack: ['Python', 'PySide6', 'PyInstaller', 'Windows', 'GitHub Actions'],
+    image: '/projects/devsnapshot.png',
+    imagePosition: 'center top',
+    year: '2026',
+    status: 'Microsoft Store',
+    links: [
+      {
+        label: 'Microsoft Store',
+        href: 'https://apps.microsoft.com/detail/9PJC014G01TN?hl=en-us&gl=IE&ocid=pdpshare',
+        type: 'live',
+      },
+      {
+        label: 'Source code',
+        href: 'https://github.com/sharath2525/DevSnapshot',
         type: 'code',
       },
     ],
@@ -54,72 +99,9 @@ export const projects = [
     ],
   },
   {
-    title: 'AI Context Capsule',
-    description:
-      'This Chrome extension carries context between ChatGPT and Claude chats. It saves selected conversations locally and can use an LLM to summarize them for reuse.',
-    stack: [
-      'JavaScript',
-      'Manifest V3',
-      'LLM APIs',
-      'Chrome Storage',
-      'PDF Export',
-    ],
-    image: '/projects/ai-context-capsule.png',
-    imagePosition: 'center center',
-    year: '2026',
-    status: 'Open source',
-    links: [
-      {
-        label: 'Source code',
-        href: 'https://github.com/sharath2525/AIContextCapsule',
-        type: 'code',
-      },
-    ],
-  },
-  {
-    title: 'DevSnapshot',
-    description:
-      'This Windows utility saves a project before a refactor or AI edit. It creates a local ZIP archive and verifies its integrity without uploading files.',
-    stack: ['Python', 'PySide6', 'PyInstaller', 'Windows', 'GitHub Actions'],
-    image: '/projects/devsnapshot.png',
-    imagePosition: 'center top',
-    year: '2026',
-    status: 'Microsoft Store',
-    links: [
-      {
-        label: 'Microsoft Store',
-        href: 'https://apps.microsoft.com/detail/9PJC014G01TN?hl=en-us&gl=IE&ocid=pdpshare',
-        type: 'live',
-      },
-      {
-        label: 'Source code',
-        href: 'https://github.com/sharath2525/DevSnapshot',
-        type: 'code',
-      },
-    ],
-  },
-  {
-    title: 'IPO Fast Check',
-    description:
-      'I built a Next.js app that checks Indian IPO allotments through registrar services and uses Cheerio to collect pricing and listing data.',
-    stack: ['Next.js', 'TypeScript', 'Cheerio', 'Server APIs', 'Vercel'],
-    image: '/projects/ipoinfo.png',
-    imagePosition: 'center 28%',
-    year: '2026',
-    status: 'Demo unavailable',
-    links: [
-      // Restore the live link once https://ipoinfo.online is reachable again.
-      {
-        label: 'Source code',
-        href: 'https://github.com/sharath2525/Ipoinfo',
-        type: 'code',
-      },
-    ],
-  },
-  {
     title: 'Claude Limit Guard',
     description:
-      'I added session and weekly usage bars to Claude so users can see when limits reset without leaving a chat. The extension runs in Chrome and Edge.',
+      'See session and weekly reset times inside Claude chats in Chrome and Edge.',
     stack: ['JavaScript', 'Manifest V3', 'Claude API', 'Chrome', 'Edge'],
     image: '/projects/claude-limit-guard.png',
     imagePosition: 'center 52%',
@@ -139,40 +121,19 @@ export const projects = [
     ],
   },
   {
-    title: 'IQ Quiz Contest',
+    title: 'IPO Fast Check',
     description:
-      'I built a timed quiz app with Next.js and Wagmi. Players connect a wallet, use Base for entry payments and review answers after each round.',
-    stack: ['Next.js', 'TypeScript', 'Base', 'Farcaster', 'Wagmi'],
-    image: '/projects/iq-quiz.png',
-    imagePosition: 'center 22%',
+      'I built a Next.js app that checks Indian IPO allotments through registrar services and uses Cheerio to collect pricing and listing data.',
+    stack: ['Next.js', 'TypeScript', 'Cheerio', 'Server APIs', 'Vercel'],
+    image: '/projects/ipoinfo.png',
+    imagePosition: 'center 28%',
     year: '2026',
-    status: 'Open source',
+    status: 'Source only',
     links: [
+      // Restore the live link once https://ipoinfo.online is reachable again.
       {
         label: 'Source code',
-        href: 'https://github.com/sharath2525/v0-iq-quiz-base-app',
-        type: 'code',
-      },
-    ],
-  },
-  {
-    title: 'Sharath Chandra Portfolio',
-    description:
-      'I built this site with TypeScript and Vinext. A shared project list keeps the homepage, gallery and case study links in sync.',
-    stack: ['Next.js', 'TypeScript', 'Vinext', 'Vercel', 'Responsive UI'],
-    image: '/og.png',
-    imagePosition: 'center center',
-    year: '2026',
-    status: 'Live website',
-    links: [
-      {
-        label: 'Live website',
-        href: 'https://sharathchandra.co.in',
-        type: 'live',
-      },
-      {
-        label: 'Source code',
-        href: 'https://github.com/sharath2525/portfolio',
+        href: 'https://github.com/sharath2525/Ipoinfo',
         type: 'code',
       },
     ],

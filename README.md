@@ -1,6 +1,6 @@
 # Donthula Sharath Chandra
 
-### Software Engineer | Applied GenAI, LLM Applications & AI Automation
+### Software Developer | Applied GenAI, LLM Applications & AI Automation
 
 [LinkedIn](https://www.linkedin.com/in/sharath-chandra-d/) · [GitHub](https://github.com/sharath2525) · [Email](mailto:donthulasharath25@gmail.com)
 
@@ -8,35 +8,15 @@
 
 ## About me
 
-I am a software engineer based in Hyderabad, India, focused on building useful generative AI products, intelligent automation, and dependable software systems. I enjoy turning real problems into practical tools—from AI-assisted workflows and browser extensions to fintech utilities and agentic systems.
-
-At Cognizant, I support healthcare applications in a regulated production environment. My work combines incident investigation, application monitoring, data validation, release support, and automation. I am now growing toward GenAI engineering roles where I can combine this production experience with LLM applications, retrieval-augmented generation, agents, and workflow orchestration.
-
-## What I build
-
-- Applied GenAI products designed around real user problems
-- Retrieval-augmented generation and LLM integrations
-- Agentic workflows and AI-assisted automation
-- Browser extensions and productivity tools
-- APIs, data workflows, and production-ready software
+I build LLM applications, developer tools and automation systems in Hyderabad, India. I also support regulated healthcare applications, investigate incidents and automate recurring production tasks.
 
 ## Featured projects
 
-### IPO Fast Check
+### Agent Invoice
 
-A mobile-first product for checking Indian IPO allotment status and following live GMP, price bands, dates, lot sizes, and estimated listing prices.
+I built a service that generates market reports from Binance data and verifies USDC payments before releasing each report. It won Track A at the Binance Agent OS Mini Hackathon.
 
-**Built with:** Next.js, TypeScript, Cheerio, server APIs, and Vercel
-
-[Live website](https://ipoinfo.online) · [Source code](https://github.com/sharath2525/Ipoinfo)
-
-### Claude Limit Guard
-
-A privacy-conscious Chrome and Edge extension that displays Claude session and weekly usage limits with reset countdowns, without trackers, storage, or broad browser permissions.
-
-**Built with:** JavaScript, Manifest V3, Claude API, Chrome, and Edge
-
-[Chrome Web Store](https://chromewebstore.google.com/detail/claude-limit-guard/njmlhjabppkblfpcepmikdnejoehdgki) · [Source code](https://github.com/sharath2525/Claude-Limit-Guard)
+[Live website](https://self-funding-ai-agent.vercel.app/) · [Source code](https://github.com/sharath2525/BinanceAiAgent)
 
 ### AI Context Capsule
 
@@ -46,6 +26,12 @@ A Chrome extension that captures ChatGPT and Claude conversations, creates struc
 
 [Source code](https://github.com/sharath2525/AIContextCapsule)
 
+### DevSnapshot
+
+A Python and PySide6 desktop utility that saves and verifies a local ZIP checkpoint before a refactor or AI edit.
+
+[Microsoft Store](https://apps.microsoft.com/detail/9PJC014G01TN) · [Source code](https://github.com/sharath2525/DevSnapshot)
+
 ### Hyperliquid AI Trading Agent
 
 A perpetual-futures research and execution system where technical signals determine direction and risk, while Claude provides structured confluence analysis before qualified trades.
@@ -54,24 +40,35 @@ A perpetual-futures research and execution system where technical signals determ
 
 [Source code](https://github.com/sharath2525/Trading-bot)
 
-### IQ Quiz Contest
+## Other projects
 
-A mobile-focused IQ quiz mini app with multiple categories, wallet-aware profiles, Base payments, timed challenges, and detailed answer breakdowns.
+### Claude Limit Guard
 
-**Built with:** Next.js, TypeScript, Base, Farcaster, and Wagmi
+A privacy-conscious Chrome and Edge extension that displays Claude session and weekly usage limits with reset countdowns, without trackers, storage, or broad browser permissions.
 
-[Source code](https://github.com/sharath2525/v0-iq-quiz-base-app)
+**Built with:** JavaScript, Manifest V3, Claude API, Chrome, and Edge
+
+[Chrome Web Store](https://chromewebstore.google.com/detail/claude-limit-guard/njmlhjabppkblfpcepmikdnejoehdgki) · [Source code](https://github.com/sharath2525/Claude-Limit-Guard)
+
+### IPO Fast Check
+
+A mobile-first product for checking Indian IPO allotment status and following live GMP, price bands, dates, lot sizes, and estimated listing prices.
+
+**Built with:** Next.js, TypeScript, Cheerio, server APIs, and Vercel
+
+[Source code](https://github.com/sharath2525/Ipoinfo)
 
 ## Skills
 
-- **AI systems:** Anthropic Claude, Google Gemini, LangChain, Hugging Face, LLM integrations, and RAG concepts
+- **AI systems:** Anthropic Claude, Google Gemini, LangChain, Hugging Face, and LLM integrations
+- **Personal experiments** — Retrieval-augmented generation for document Q&A and incident triage. I’m learning how to evaluate retrieval and prompt quality.
 - **Automation and backend:** Python, Flask, Streamlit, n8n, PowerShell, and Power Automate
 - **Software and data:** JavaScript, TypeScript, React, Next.js, .NET, Oracle SQL, REST APIs, and Docker
 - **Production reliability:** Linux, AWS, Git, Jira, ServiceNow, Dynatrace, incident response, testing, and release support
 
 ## Experience
 
-### Jr. Software Engineer — Cognizant Technology Solutions
+### Software Developer
 
 **Hyderabad, India · October 2024 — Present**
 
@@ -90,13 +87,9 @@ Vardhaman College of Engineering, Hyderabad · 2020–2024 · CGPA 7.03
 
 ## Publication
 
-**Personalized Mental Health Analysis Using AI**
+**[Personalized Mental Health Analysis Using Artificial Intelligence Approach](https://doi.org/10.1109/ADICS58448.2024.10533648)**
 
 IEEE ADICS International Conference · 2024
-
-## Current direction
-
-I am open to opportunities as a **GenAI Engineer**, **Applied AI Engineer**, **LLM Application Engineer**, **AI Automation Engineer**, or in **Prompt and LLM Evaluation** roles where I can build useful AI systems and help operate them reliably in production.
 
 ## Contact
 
