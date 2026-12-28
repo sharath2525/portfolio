@@ -193,7 +193,14 @@ export function PageMotion() {
     const links = Array.from(
       document.querySelectorAll<HTMLAnchorElement>('nav a'),
     );
+    const progress = document.querySelector<HTMLElement>('.page-signal');
     const update = () => {
+      const height = document.documentElement.scrollHeight - innerHeight;
+      progress?.style.setProperty(
+        '--progress',
+        Math.min(100, Math.max(0, height > 0 ? (scrollY / height) * 100 : 0)) +
+          '%',
+      );
       let current =
         path === '/' ? '#about' : path === '/certificates' ? '' : '#work';
       if (path === '/') {
@@ -211,6 +218,8 @@ export function PageMotion() {
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
     const observer =
       typeof IntersectionObserver === 'undefined'
         ? null
@@ -225,9 +234,10 @@ export function PageMotion() {
       .querySelectorAll('main section:not(.intro)')
       .forEach((el) => observer?.observe(el));
     return () => {
+      resize.disconnect();
       observer?.disconnect();
       window.removeEventListener('scroll', update);
     };
   }, [path]);
-  return null;
+  return <div aria-hidden className="page-signal" />;
 }

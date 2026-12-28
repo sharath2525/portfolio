@@ -4,7 +4,7 @@ import { certificates } from '../data/certificates';
 
 export function CertificateCards({ featured = false }) {
   const items = featured ? certificates.slice(0, 2) : certificates;
-  const Heading = featured ? 'h3' : 'h2';
+  const Heading = featured ? 'h4' : 'h2';
   return (
     <div className="cards">
       {items.map(({ issuer, title, image, badgeId }) => (

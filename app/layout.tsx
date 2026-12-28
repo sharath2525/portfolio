@@ -4,7 +4,7 @@ import './globals.css';
 import Link from 'next/link';
 import { Circuits } from './components/illustrations/Circuits';
 import { ThemeSwitch, PageMotion } from './components/Controls';
-import { profile } from './data/profile';
+import { Footer } from './components/Footer';
 import { siteUrl } from './site-config';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
@@ -82,12 +82,7 @@ export default function RootLayout({
           <ThemeSwitch />
         </header>
         {children}
-        <footer>
-          <span>
-            © {new Date().getFullYear()} {profile.name}
-          </span>
-          <a href="#top">Back to top</a>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

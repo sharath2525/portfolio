@@ -1,3 +1,4 @@
+import { Preview } from './Actions';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Code2, ExternalLink, Trophy } from 'lucide-react';
@@ -13,15 +14,7 @@ export function Cards({ featured = false }) {
           id={project.title.toLowerCase().replaceAll(' ', '-')}
           className="project"
         >
-          <a
-            href={project.image}
-            target="_blank"
-            rel="noreferrer"
-            className="preview"
-            aria-label={
-              'Open original screenshot or diagram for ' + project.title
-            }
-          >
+          <Preview title={project.title} image={project.image}>
             {project.title === 'AI Context Capsule' ? (
               <span className="workflow-preview">
                 <strong>AI Context Capsule</strong>
@@ -44,7 +37,7 @@ export function Cards({ featured = false }) {
                 Hackathon winner
               </span>
             )}
-          </a>
+          </Preview>
           <div className="info">
             <div className="line">
               <h3>{project.title}</h3>

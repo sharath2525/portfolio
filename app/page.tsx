@@ -46,6 +46,24 @@ const structuredProfile = {
   ],
 };
 
+function Circuit() {
+  const path = 'M12 0V10L20 18H174L190 34H300L308 42V52';
+  return (
+    <svg className="join" viewBox="0 0 320 52" aria-hidden="true">
+      <path d={path} />
+      <path className="pulse" pathLength={100} d={path} />
+      <path d="M82 18l10 -10h36M240 34l-10 10h-32" opacity=".7" />
+      {[
+        [12, 0],
+        [308, 52],
+        [128, 8],
+        [198, 44],
+      ].map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r="3" />
+      ))}
+    </svg>
+  );
+}
 export default function Home() {
   return (
     <main id="main-content">
@@ -106,120 +124,129 @@ export default function Home() {
           View all repositories on GitHub
         </a>
       </section>
-      <section id="experience">
-        <h2>Professional Experience</h2>
-        <div className="entry">
-          <span className="icon">
-            <BriefcaseBusiness />
-          </span>
-          <div>
-            <div className="line">
-              <h3>{experience.role}</h3>
-              <small>{experience.period}</small>
-            </div>
-            {experience.location}
-            <p>{experience.summary}</p>
-            <ul className="contributions">
-              {experience.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-      <section id="skills">
-        <h2>Technical Skills</h2>
-        <div className="skill-grid">
-          {skillGroups.map((g) => (
-            <div key={g.title} className="skill">
-              <h3>{g.title}</h3>
-
+      <div className="story">
+        <h2>A little about me</h2>
+        <div className="about-stack">
+          {' '}
+          <section id="experience">
+            <h3>Professional Experience</h3>
+            <div className="entry">
+              <span className="icon">
+                <BriefcaseBusiness />
+              </span>
               <div>
-                {g.skills.map((skill) => (
-                  <span key={skill.name}>
-                    {'icon' in skill ? (
-                      <Image
-                        unoptimized
-                        src={skill.icon}
-                        width={20}
-                        height={20}
-                        alt=""
-                      />
-                    ) : (
-                      <skill.symbol className="skill-symbol" aria-hidden />
-                    )}
-                    {skill.name}
-                  </span>
-                ))}
+                <div className="line">
+                  <h4>{experience.role}</h4>
+                  <small>{experience.period}</small>
+                </div>
+                {experience.location}
+                <p>{experience.summary}</p>
+                <ul className="contributions">
+                  {experience.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-          ))}
-          <div className="skill learning">
-            <h3>Currently learning</h3>
+          </section>
+          <Circuit />
+          <section id="skills">
+            <h3>Technical Skills</h3>
+            <div className="skill-grid">
+              {skillGroups.map((g) => (
+                <div key={g.title} className="skill">
+                  <h4>{g.title}</h4>
 
-            <div className="tags">
-              <small className="learning-context">{learning.context}</small>
-              {learning.topics.map((topic) => (
-                <span key={topic}>{topic}</span>
+                  <div>
+                    {g.skills.map((skill) => (
+                      <span key={skill.name}>
+                        {'icon' in skill ? (
+                          <Image
+                            unoptimized
+                            src={skill.icon}
+                            width={20}
+                            height={20}
+                            alt=""
+                          />
+                        ) : (
+                          <skill.symbol className="skill-symbol" aria-hidden />
+                        )}
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
+              <div className="skill learning">
+                <h4>Currently learning</h4>
+
+                <div className="tags">
+                  <small className="learning-context">{learning.context}</small>
+                  {learning.topics.map((topic) => (
+                    <span key={topic}>{topic}</span>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-      <section id="certificates">
-        <div className="line">
-          <h2>Certifications &amp; Achievements</h2>
-          <Link className="text" href="/certificates">
-            All certificates ({certificates.length})
-          </Link>
-        </div>
-        <CertificateCards featured />
-        <div id="award" className="entry">
-          <span className="icon">
-            <Trophy />
-          </span>
-          <div>
+          </section>
+          <Circuit />
+          <section id="certificates">
             <div className="line">
-              <h3>{hackathonWinner.event}</h3>
-              <small>{hackathonWinner.year}</small>
+              <h3>Certifications &amp; Achievements</h3>
+              <Link className="text" href="/certificates">
+                All certificates ({certificates.length})
+              </Link>
             </div>
-            {hackathonWinner.track} winner · {hackathonWinner.project} ·{' '}
-            <Link className="text" href="/hackathon">
-              Case study
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section id="research">
-        <h2>Research &amp; Education</h2>
-        <div className="entry">
-          <span className="icon">
-            <BookOpen />
-          </span>
-          <div>
-            <div className="line">
-              <h3>{publication.title}</h3>
-              <small>{publication.year}</small>
+            <CertificateCards featured />
+            <div id="award" className="entry">
+              <span className="icon">
+                <Trophy />
+              </span>
+              <div>
+                <div className="line">
+                  <h4>{hackathonWinner.event}</h4>
+                  <small>{hackathonWinner.year}</small>
+                </div>
+                {hackathonWinner.track} winner · {hackathonWinner.project} ·{' '}
+                <Link className="text" href="/hackathon">
+                  Case study
+                </Link>
+              </div>
             </div>
-            {publication.venue} ·{' '}
-            <a className="text" href={publication.url}>
-              View paper <ExternalLink aria-hidden />
-            </a>
-          </div>
-        </div>
-        <div id="education" className="entry">
-          <span className="icon">
-            <GraduationCap />
-          </span>
-          <div>
-            <div className="line">
-              <h3>{education.degree}</h3>
-              <small>{education.period}</small>
+          </section>
+          <Circuit />
+          <section id="research">
+            <h3>Research &amp; Education</h3>
+            <div className="entry">
+              <span className="icon">
+                <BookOpen />
+              </span>
+              <div>
+                <div className="line">
+                  <h4>{publication.title}</h4>
+                  <small>{publication.year}</small>
+                </div>
+                {publication.venue} ·{' '}
+                <a className="text" href={publication.url}>
+                  View paper <ExternalLink aria-hidden />
+                </a>
+              </div>
             </div>
-            {education.school}
-          </div>
+            <div id="education" className="entry">
+              <span className="icon">
+                <GraduationCap />
+              </span>
+              <div>
+                <div className="line">
+                  <h4>{education.degree}</h4>
+                  <small>{education.period}</small>
+                </div>
+                {education.school}
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>{' '}
       <section id="github">
         <div className="line">
           <h2>GitHub Activity</h2>
@@ -228,25 +255,6 @@ export default function Home() {
           </a>
         </div>
         <Contributions />
-      </section>
-      <section id="contact" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Contact</h2>
-        <div className="links">
-          <a download href="/sharath-chandra-resume.pdf">
-            <FileText />
-            Resume
-          </a>
-          <a href={'mailto:' + profile.email}>
-            <Mail aria-hidden />
-            {profile.email}
-          </a>
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub <ExternalLink aria-hidden />
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn <ExternalLink aria-hidden />
-          </a>
-        </div>
       </section>
     </main>
   );
